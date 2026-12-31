@@ -19,4 +19,5 @@ class Junit6FunctionalSpec extends AbstractPitestFunctionalSpec {
             result.wasExecuted('pitest')
             result.standardOutput.contains('Generated 1 mutations Killed 1 (100%)')
     }
+
 }
