@@ -453,7 +453,7 @@ plugins {
 
 pitest {
     //adds dependency to org.pitest:pitest-junit5-plugin and sets "testPlugin" to "junit5"
-    junit5PluginVersion = '1.0.0'    //or 0.15 for PIT <1.9.0
+    junit5PluginVersion = '1.2.3'    //for JUnit 5 and JUnit 6
     // ...
 }
 ```
@@ -469,12 +469,34 @@ plugins {
 
 pitest {
     // adds dependency to org.pitest:pitest-junit5-plugin and sets "testPlugin" to "junit5"
-    junit5PluginVersion.set("1.0.0")
+    junit5PluginVersion.set("1.2.3")
 }
 ```
 </details>
 
 **Please note**. PIT 1.9.0 requires pitest-junit5-plugin 1.0.0+. JUnit Jupiter 5.8 (JUnit Platform 1.8) requires pitest-junit5-plugin 0.15+, while 5.7 (1.7) requires 0.14. Set right plugin version for JUnit 5 version used in your project to avoid runtime errors (such as [`NoSuchMethodError: 'java.util.Optional org.junit.platform.commons.util.AnnotationUtils.findAnnotation(java.lang.Class, java.lang.Class, boolean)'](https://github.com/szpak/gradle-pitest-plugin/issues/300))).
+
+**JUnit 6 / Spring Boot 4**. JUnit 6 and Spring Boot 4 are supported with
+`pitest-junit5-plugin` 1.2.3+ and PIT 1.31.1+ (verified with JUnit 6.1.3,
+Spring Boot 4.0.11/4.2.1, JDK 17/25 and Gradle 9.9.4). With
+`gradle-pitest-plugin` 1.20.0+, automatic `junit-platform-launcher` detection
+uses managed versions from Spring's `io.spring.dependency-management` plugin
+(fix from [#404](https://github.com/szpak/gradle-pitest-plugin/pull/404)).
+With 1.19.0, add the launcher explicitly:
+
+```groovy
+dependencies {
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+```
+
+or disable automatic launcher addition and add it manually:
+
+```groovy
+pitest {
+    addJUnitPlatformLauncher = false
+}
+```
 
 The minimal working example for JUnit 5 is available in the [functional tests suite](https://github.com/szpak/gradle-pitest-plugin/blob/master/src/funcTest/resources/testProjects/junit5simple/build.gradle).
 
